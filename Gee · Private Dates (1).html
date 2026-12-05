@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gee · Private Dates</title>
+<style>
+:root{--bg:#fff5f9;--card:#fff;--ink:#2a1320;--mut:#8a6b7b;--pk:#e6177a;--pk2:#ff4fa0;--line:#f3d3e2;--soft:#fde8f1;--grn:#1faa59;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0b13;--card:#2a1320;--ink:#fde8f1;--mut:#c79bb0;--line:#4a2438;--soft:#3a1a2c}}
+:root[data-theme="dark"]{--bg:#1a0b13;--card:#2a1320;--ink:#fde8f1;--mut:#c79bb0;--line:#4a2438;--soft:#3a1a2c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding:20px 16px 40px}
+.brand{text-align:center;margin:6px 0 18px}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--pk),var(--pk2));color:#fff;display:flex;align-items:center;justify-content:center;font:italic 800 32px Georgia,'Times New Roman',serif;box-shadow:0 8px 20px rgba(230,23,122,.35);transform:rotate(-6deg)}
+.wm{text-align:left;line-height:1}
+.wm b{display:block;font:italic 800 40px Georgia,'Times New Roman',serif;background:linear-gradient(135deg,var(--pk),var(--pk2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px}
+.wm span{font-size:10px;letter-spacing:3px;color:var(--mut);font-weight:700}
+.tag{margin-top:10px;font-size:12px;color:var(--mut)}
+.tag i{color:var(--pk);font-style:normal;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(230,23,122,.08)}
+h1,h2{margin:0 0 6px}h2{font-size:22px}.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.hero{background:linear-gradient(135deg,var(--pk),var(--pk2));color:#fff;border-radius:16px;padding:26px 16px;text-align:center}
+.hero .tr{font-size:44px}.hero h2{font-size:26px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pk),var(--pk2));cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.grn{background:var(--grn)}
+.small{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prof{background:var(--soft);border:2px solid transparent;border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;font-weight:600}
+.prof .av{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--pk);display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 8px;border:1px solid var(--line)}
+.prof:hover,.prof:focus-visible{border-color:var(--pk);outline:0}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;padding:0 0 10px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.mh button{background:var(--soft);border:0;border-radius:10px;width:34px;height:34px;color:var(--ink);cursor:pointer;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:11px;color:var(--mut);padding:4px 0}
+.d{aspect-ratio:1;border-radius:50%;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.d small{font-size:8px;color:var(--pk)}
+.d.full{text-decoration:line-through;color:var(--mut);cursor:not-allowed;opacity:.6}
+.d.off{color:var(--mut);opacity:.35;cursor:not-allowed}
+.d.sel{background:var(--pk);color:#fff}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.t{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.t.sel{border-color:var(--pk);background:var(--soft);font-weight:700}
+.t.gone{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.hurry{display:flex;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.hurry b{display:block}.hurry span{font-size:13px;color:var(--mut)}
+.sum{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:12px}
+.sum .p{font-weight:800;font-size:18px;white-space:nowrap}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.pay{display:flex;gap:8px;margin-top:4px}
+.pm{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pm.sel{border-color:var(--grn);background:rgba(31,170,89,.1)}
+.pm:disabled{opacity:.4;cursor:not-allowed}
+.stk{text-align:center;padding:10px 0}
+.phone{width:210px;margin:12px auto;background:#111;color:#fff;border-radius:18px;padding:16px;text-align:left;font-size:13px;border:2px solid #333}
+.phone b{color:#4ade80}.pin{background:#fff;color:#111;border-radius:6px;padding:8px;margin:8px 0;letter-spacing:6px;text-align:center}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--grn);border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.big{font-size:56px;text-align:center}
+.fade{animation:f .3s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><div class="logo"><div class="mark">G</div><div class="wm"><b>Gee</b><span>PRIVATE DATES</span></div></div><div class="tag">Nairobi's most <i>exclusive</i> calendar 💖 Est. today</div></div>
+  <div id="v" class="card fade"></div>
+</div>
+<script>
+var NAMES=["Izooh","Kevooh","Brayooh","Sammy","Kenny","Julian"];
+var PRICE=7500,MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var TIMES=["9:00 AM","10:30 AM","12:00 PM","2:00 PM","3:30 PM","5:00 PM"];
+var now=new Date(),S={step:0,who:null,y:now.getFullYear(),m:now.getMonth(),day:null,time:null,pm:"mpesa",phone:""};
+var v=document.getElementById("v");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function kes(n){return "KES "+n.toLocaleString("en-KE")+".00"}
+function go(n){S.step=n;render()}
+function isFull(y,m,d){var w=new Date(y,m,d).getDay();return (d*7+m)%3===0||w===0&&d%2===0}
+function render(){
+  var h="";
+  if(S.step===0){
+    h='<div class="hero"><div class="tr">🏆</div><h2>Welcome to Gee\'s world</h2><div style="font-weight:700;margin-bottom:6px">Congrats!</div><div>You made it to the second round.</div></div>'+
+    '<h2 style="margin-top:16px">You\'re in</h2><p class="sub">You\'ve been personally selected to book a private date with <b>Gee</b>. Spots are extremely limited. Secure yours before time runs out.</p>'+
+    '<button class="btn" id="c0">Continue →</button>';
+  }else if(S.step===1){
+    h='<h2>Who\'s booking?</h2><p class="sub">Select your profile to continue.</p><div class="grid">'+
+    NAMES.map(function(n){return '<button class="prof" data-n="'+n+'"><div class="av">'+n[0]+'</div>'+n+'</button>'}).join("")+'</div>';
+  }else if(S.step===2){
+    var first=new Date(S.y,S.m,1).getDay(),dim=new Date(S.y,S.m+1,0).getDate(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var c="";["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(function(x){c+='<div class="dow">'+x+'</div>'});
+    for(var i=0;i<first;i++)c+="<div></div>";
+    for(var d=1;d<=dim;d++){
+      var dt=new Date(S.y,S.m,d),past=dt<=today,full=isFull(S.y,S.m,d);
+      var cls="d"+(past?" off":full?" full":"")+(S.day===d?" sel":"");
+      c+='<button class="'+cls+'" data-d="'+d+'"'+((past||full)?" disabled":"")+'>'+d+(full&&!past?"<small>Full</small>":"")+'</button>';
+    }
+    h='<button class="back" id="b">← Back</button><h2>Book a date with Gee</h2><p class="sub">Hi '+esc(S.who)+', pick a day. Most are "full". Funny that.</p>'+
+    '<div class="mh"><button id="pm" aria-label="Previous month">‹</button><span>'+MON[S.m]+' '+S.y+'</span><button id="nm" aria-label="Next month">›</button></div><div class="cal">'+c+'</div>';
+    if(S.day){
+      h+='<p class="sub" style="margin-top:16px">🕒 Available times for '+MON[S.m].slice(0,3)+' '+S.day+'</p><div class="times">'+
+      TIMES.map(function(t,i){var g=i===1||i===4;return '<button class="t'+(g?" gone":"")+(S.time===t?" sel":"")+'" data-t="'+t+'"'+(g?" disabled":"")+'>'+t+'</button>'}).join("")+'</div>';
+    }
+    h+='<button class="btn" id="c2"'+(S.day&&S.time?"":" disabled")+'>Continue →</button>';
+  }else if(S.step===3){
+    h='<button class="back" id="b">← Back</button><h2>Complete your booking</h2>'+
+    '<div class="hurry"><span style="font-size:24px">🔥</span><div><b>Hurry up, spots are filling up!</b><span>👥 Only 4 spots left this week</span></div></div>'+
+    '<div class="sum"><div><b>Date with Gee</b><br><span class="sub" style="margin:0">'+MON[S.m]+' '+S.day+', '+S.y+' at '+S.time+'</span></div><div class="p">'+kes(PRICE)+'</div></div>'+
+    '<label>Booker name</label><input id="nm1" value="'+esc(S.who)+'" autocomplete="off">'+
+    '<label>Payment method</label><div class="pay"><button class="pm sel" id="pmp">M-Pesa</button><button class="pm" disabled title="Gee only accepts M-Pesa">Card (lol no)</button></div>'+
+    '<label>M-Pesa number</label><input id="ph" inputmode="tel" placeholder="07XX XXX XXX" value="'+esc(S.phone)+'">'+
+    '<button class="btn grn" id="pay">Pay '+kes(PRICE)+' with M-Pesa</button>';
+  }else if(S.step===4){
+    h='<div class="stk"><h2>Check your phone 📱</h2><p class="sub">STK push sent to '+esc(S.phone)+'</p><div class="phone">M-PESA<br>Pay <b>'+kes(PRICE)+'</b> to <b>GEE DATES LTD</b><div class="pin">••••</div>Enter your M-Pesa PIN</div><div class="spin"></div><p class="sub">Waiting for confirmation… (and for your bank balance to cooperate)</p></div>';
+    setTimeout(function(){if(S.step===4)go(5)},3200);
+  }else{
+    var code="GEE"+Math.random().toString(36).slice(2,8).toUpperCase();
+    h='<div class="big">🎉</div><h2 style="text-align:center">Booking confirmed!</h2><p class="sub" style="text-align:center">'+esc(S.who)+', your date with Gee is locked in.</p>'+
+    '<div class="sum"><div><b>'+MON[S.m]+' '+S.day+', '+S.y+'</b><br><span class="sub" style="margin:0">'+S.time+'</span></div><div class="p">'+kes(PRICE)+'</div></div>'+
+    '<p class="sub">M-Pesa code: <b>'+code+'</b></p><p class="sub">Reminders: bring good vibes, bring a charged phone, do not bring the whole group chat. 😭</p>'+
+    '<button class="btn" id="again">Book another (new profile)</button>';
+  }
+  v.className="card fade";v.innerHTML=h;wire();
+}
+function $(i){return document.getElementById(i)}
+function wire(){
+  if($("c0"))$("c0").onclick=function(){go(1)};
+  v.querySelectorAll(".prof").forEach(function(b){b.onclick=function(){S.who=b.dataset.n;go(2)}});
+  if(S.step===2){
+    $("b").onclick=function(){go(1)};
+    $("pm").onclick=function(){S.m--;if(S.m<0){S.m=11;S.y--}S.day=S.time=null;render()};
+    $("nm").onclick=function(){S.m++;if(S.m>11){S.m=0;S.y++}S.day=S.time=null;render()};
+    v.querySelectorAll(".d").forEach(function(b){b.onclick=function(){S.day=+b.dataset.d;S.time=null;render()}});
+    v.querySelectorAll(".t").forEach(function(b){b.onclick=function(){S.time=b.dataset.t;render()}});
+    $("c2").onclick=function(){go(3)};
+  }
+  if(S.step===3){
+    $("b").onclick=function(){go(2)};
+    $("pay").onclick=function(){
+      var p=$("ph").value.replace(/\s|-/g,"");
+      if(!/^(\+?254|0)?[17]\d{8}$/.test(p)){$("ph").style.borderColor="#e11";$("ph").placeholder="Enter a valid Safaricom number";$("ph").focus();return}
+      S.phone=$("ph").value;go(4);
+    };
+  }
+  if($("again"))$("again").onclick=function(){S.who=S.day=S.time=null;go(1)};
+}
+render();
+</script>
+</body>
+</html>
